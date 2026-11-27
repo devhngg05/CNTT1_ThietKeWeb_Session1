@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="820" viewBox="0 0 1320 820">
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D8D8D8"/>
+    </pattern>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="1320" height="820" fill="#F3F4F6"/>
+  <rect width="1320" height="820" fill="url(#dotgrid)"/>
+  <rect x="24" y="18" width="1272" height="58" rx="10" fill="#111111"/>
+  <text x="44" y="44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF">[Tên Lớp]_IT103_Session01_Ex02</text>
+  <text x="44" y="64" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" fill="#CCCCCC">Bài 1.2: Sửa sơ đồ kiểm tra quán và món có nhánh cụt (Heuristic #5)</text>
+  <rect x="28" y="90" width="380" height="24" rx="5" fill="#222222" stroke="#111111" stroke-width="1"/>
+  <text x="40" y="107" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="start">Khung Ghi chú: Phân tích lỗi &amp; Ca kiểm thử B</text>
+  <rect x="28" y="118" width="520" height="670" rx="12" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1.5"/>
+  <rect x="46" y="140" width="484" height="284" rx="8" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="1.2"/>
+  <rect x="46" y="140" width="6" height="284" rx="3" fill="#333333" stroke="none" stroke-width="0"/>
+  <text x="64" y="165" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111111" text-anchor="start">Bước 1: 3 lỗi logic nghiêm trọng trong sơ đồ cũ</text>
+  <text x="64" y="188" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Lỗi 1 (Thiếu lối ra &amp; ô rời rạc): Nhánh &#x27;Không&#x27; của</text>
+  <text x="64" y="207" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   hình thoi &#x27;Quán đang mở?&#x27; bị bỏ trống không có mũi</text>
+  <text x="64" y="226" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   tên điều hướng; ô &#x27;Quán đã đóng cửa&#x27; đứng cô lập</text>
+  <text x="64" y="245" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   không nối vào luồng.</text>
+  <text x="64" y="264" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Lỗi 2 (Nhánh cụt - Dead End): Nhánh &#x27;Không&#x27; của &#x27;Món</text>
+  <text x="64" y="283" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   còn hàng?&#x27; dẫn tới màn hình &#x27;Hết hàng&#x27; rồi dừng hẳn,</text>
+  <text x="64" y="302" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   không có nút quay lại chọn món khác hoặc xem quán</text>
+  <text x="64" y="321" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   tương tự.</text>
+  <text x="64" y="340" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Lỗi 3 (Kiểm tra quá muộn - Vi phạm Heuristic #5):</text>
+  <text x="64" y="359" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   Đặt bước kiểm tra &#x27;Món còn hàng?&#x27; ở cuối cùng sau</text>
+  <text x="64" y="378" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   khi khách đã Thêm vào giỏ và bấm Đặt đơn, gây lãng</text>
+  <text x="64" y="397" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   phí thao tác.</text>
+  <rect x="46" y="438" width="484" height="265" rx="8" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="1.2"/>
+  <rect x="46" y="438" width="6" height="265" rx="3" fill="#333333" stroke="none" stroke-width="0"/>
+  <text x="64" y="463" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111111" text-anchor="start">Bước 3: Chạy thử Ca B (Vào lúc 20:10, chọn món Chả giò đã hết)</text>
+  <text x="64" y="486" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">  1. [Oval] Khách mở trang quán (lúc 20:10)</text>
+  <text x="64" y="505" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">  2. [Hình thoi] Quán đang mở? -&gt; Nhánh &#x27;Có&#x27; (vì 20:10</text>
+  <text x="64" y="524" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   trước 21:30)</text>
+  <text x="64" y="543" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">  3. [Hình chữ nhật] Xem thực đơn &amp; Chọn món (Chả giò)</text>
+  <text x="64" y="562" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">  4. [Hình thoi] Món còn hàng? -&gt; Nhánh &#x27;Không&#x27; (món</text>
+  <text x="64" y="581" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   tạm hết)</text>
+  <text x="64" y="600" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">  5. [Hình chữ nhật] Khóa nút thêm &amp; Báo món tạm hết</text>
+  <text x="64" y="619" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• 6. [Oval] Gợi ý quán tương tự (Kết thúc có lối thoát</text>
+  <text x="64" y="638" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   giữ chân khách)</text>
+  <text x="64" y="657" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Nhãn nút bị khóa trên giao diện: &#x27;Tạm hết hàng&#x27;</text>
+  <text x="64" y="676" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   (12/20 ký tự).</text>
+  <rect x="572" y="90" width="572" height="24" rx="5" fill="#222222" stroke="#111111" stroke-width="1"/>
+  <text x="584" y="107" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="start">Khung Bài làm: User Flow chuẩn (Kiểm tra sớm trước khi Thêm vào giỏ)</text>
+  <rect x="572" y="118" width="720" height="670" rx="12" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1.5"/>
+  <rect x="592" y="134" width="520" height="36" rx="6" fill="#FAFAFA" stroke="#CCCCCC" stroke-width="1"/>
+  <text x="604" y="156" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#333333" text-anchor="start">Chú giải 4 ký hiệu chuẩn:</text>
+  <rect x="757" y="143" width="52" height="18" rx="9" fill="#F2F2F2" stroke="#111111" stroke-width="1.3"/>
+  <text x="815" y="156" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#333333" text-anchor="start">Bắt đầu/Kết thúc</text>
+  <rect x="910" y="143" width="28" height="18" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+  <text x="944" y="156" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#333333" text-anchor="start">Thao tác/Màn hình</text>
+  <polygon points="1054,142 1070,152 1054,162 1038,152" fill="#EAEAEA" stroke="#111111" stroke-width="1.3"/>
+  <text x="1076" y="156" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#333333" text-anchor="start">Rẽ nhánh</text>
+  <rect x="655.0" y="191.0" width="210" height="48" rx="24.0" fill="#F2F2F2" stroke="#111111" stroke-width="2"/>
+  <text x="760" y="219" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111" text-anchor="middle">Khách mở trang quán</text>
+  <polygon points="760,273.0 865.0,315 760,357.0 655.0,315" fill="#EAEAEA" stroke="#111111" stroke-width="2"/>
+  <text x="760" y="311.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="middle">Quán đang mở? (≤</text>
+  <text x="760" y="326.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="middle">21:30)</text>
+  <rect x="650.0" y="400.0" width="220" height="50" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+  <text x="760" y="429" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">Xem thực đơn &amp; Chọn món</text>
+  <polygon points="760,483.0 865.0,525 760,567.0 655.0,525" fill="#EAEAEA" stroke="#111111" stroke-width="2"/>
+  <text x="760" y="529.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="middle">Món còn hàng?</text>
+  <rect x="650.0" y="610.0" width="220" height="50" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+  <text x="760" y="639" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">Thêm vào giỏ &amp; Đặt đơn</text>
+  <rect x="650.0" y="706.0" width="220" height="48" rx="24.0" fill="#F2F2F2" stroke="#111111" stroke-width="2"/>
+  <text x="760" y="734" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111" text-anchor="middle">Thanh toán thành công</text>
+  <rect x="1010.0" y="288.0" width="220" height="54" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+  <text x="1120" y="311" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">Báo quán đã đóng cửa (sau</text>
+  <text x="1120" y="327" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">21:30)</text>
+  <rect x="1010.0" y="498.0" width="220" height="54" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+  <text x="1120" y="529" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">Khóa nút: &#x27;Tạm hết hàng&#x27;</text>
+  <rect x="1010.0" y="638.0" width="220" height="54" rx="27.0" fill="#F2F2F2" stroke="#111111" stroke-width="2"/>
+  <text x="1120" y="669" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111" text-anchor="middle">Gợi ý quán tương tự</text>
+  <polyline points="760,239 760,273" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrowhead)"/>
+  <polyline points="760,357 760,400" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrowhead)"/>
+  <rect x="743.0" y="367" width="34" height="19" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
+  <text x="760" y="381" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle">Có</text>
+  <polyline points="865,315 1010,315" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrowhead)"/>
+  <rect x="912.0" y="304" width="46.0" height="19" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
+  <text x="935" y="318" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle">Không</text>
+  <polyline points="760,450 760,483" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrowhead)"/>
+  <polyline points="760,567 760,610" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrowhead)"/>
+  <rect x="743.0" y="577" width="34" height="19" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
+  <text x="760" y="591" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle">Có</text>
+  <polyline points="865,525 1010,525" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrowhead)"/>
+  <rect x="912.0" y="514" width="46.0" height="19" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
+  <text x="935" y="528" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle">Không</text>
+  <polyline points="760,660 760,706" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrowhead)"/>
+  <polyline points="1230,315 1262,315 1262,665 1230,665" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrowhead)"/>
+  <polyline points="1120,552 1120,638" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrowhead)"/>
+</svg>

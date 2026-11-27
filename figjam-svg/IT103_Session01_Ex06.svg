@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="840" viewBox="0 0 1320 840">
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D8D8D8"/>
+    </pattern>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="1320" height="840" fill="#F3F4F6"/>
+  <rect width="1320" height="840" fill="url(#dotgrid)"/>
+  <rect x="24" y="18" width="1272" height="58" rx="10" fill="#111111"/>
+  <text x="44" y="44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF">[Tên Lớp]_IT103_Session01_Ex06</text>
+  <text x="44" y="64" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" fill="#CCCCCC">Bài 1.6: Rà soát prompt C.R.A.F.T và bản nháp của AI (UX Writing Review)</text>
+  <rect x="28" y="90" width="444" height="24" rx="5" fill="#222222" stroke="#111111" stroke-width="1"/>
+  <text x="40" y="107" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="start">Phần 1: Rà soát phát hiện lỗi (Prompt &amp; Bản nháp AI)</text>
+  <rect x="28" y="118" width="620" height="690" rx="12" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1.5"/>
+  <rect x="46" y="142" width="584" height="246" rx="8" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="1.2"/>
+  <rect x="46" y="142" width="6" height="246" rx="3" fill="#333333" stroke="none" stroke-width="0"/>
+  <text x="64" y="167" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111111" text-anchor="start">1A. Lỗi thiếu/yếu thành phần C.R.A.F.T ở P1, P2, P3</text>
+  <text x="64" y="190" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• P1 (&#x27;Viết thông báo lỗi cho app đặt đồ ăn.&#x27;): Chỉ có Action mơ</text>
+  <text x="64" y="209" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   hồ; THIẾU 4 thành phần Context (tình huống quán đóng cửa), Role</text>
+  <text x="64" y="228" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   (UX Writer), Format (giới hạn ≤ 60 ký tự), và Tone (thân thiện,</text>
+  <text x="64" y="247" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   không đổ lỗi).</text>
+  <text x="64" y="266" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• P2: Có đủ 5 mục nhưng thành phần Format BỊ YẾU: chỉ ghi chung</text>
+  <text x="64" y="285" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   chung &#x27;Ngắn gọn&#x27; thay vì quy định cứng &#x27;Tối đa 20 ký tự&#x27; (khiến</text>
+  <text x="64" y="304" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   AI sinh D2 quá dài).</text>
+  <text x="64" y="323" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• P3: THIẾU Role (vai trò UX Copywriter) và phần Context thiếu số</text>
+  <text x="64" y="342" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   liệu tiền món hiện tại (64.000đ tách biệt với phí giao 16.000đ)</text>
+  <text x="64" y="361" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   khiến AI tính nhầm.</text>
+  <rect x="46" y="402" width="584" height="246" rx="8" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="1.2"/>
+  <rect x="46" y="402" width="6" height="246" rx="3" fill="#333333" stroke="none" stroke-width="0"/>
+  <text x="64" y="427" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111111" text-anchor="start">1B. Lỗi nghiêm trọng trong 3 bản nháp D1, D2, D3 của AI</text>
+  <text x="64" y="450" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• D1 (&#x27;Giỏ 64.000đ: Mua thêm 26.000đ...&#x27;): Tính SAI số tiền cần</text>
+  <text x="64" y="469" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   mua thêm là 26.000đ (đúng là 100.000đ - 64.000đ = 36.000đ, AI</text>
+  <text x="64" y="488" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   lấy nhầm 90k hoặc cộng nhầm phí ship); đồng thời dài 64 ký tự</text>
+  <text x="64" y="507" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   (vượt 4 ký tự so với trần 60).</text>
+  <text x="64" y="526" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• D2 (&#x27;Xác nhận đặt món và thanh toán 80.000đ ngay&#x27;): Dài 43 ký tự</text>
+  <text x="64" y="545" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   -&gt; Vượt giới hạn nút CTA (20 ký tự) tới 23 ký tự (43 - 20 = 23).</text>
+  <text x="64" y="564" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• D3 (&#x27;Rất tiếc, quán đã đóng cửa vì bạn đặt quá muộn. Lỗi 503.&#x27;):</text>
+  <text x="64" y="583" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   Vi phạm Heuristic #9 &amp; #2 — đổ lỗi cho khách (&#x27;vì bạn đặt quá</text>
+  <text x="64" y="602" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   muộn&#x27;), hiện mã kỹ thuật vô nghĩa (&#x27;Lỗi 503&#x27;) và thiếu lối ra</text>
+  <text x="64" y="621" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   gợi ý quán khác.</text>
+  <rect x="672" y="90" width="484" height="24" rx="5" fill="#222222" stroke="#111111" stroke-width="1"/>
+  <text x="684" y="107" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="start">Phần 2: Nội dung chuẩn hóa (Prompt C.R.A.F.T &amp; 3 câu mới)</text>
+  <rect x="672" y="118" width="620" height="690" rx="12" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1.5"/>
+  <rect x="690" y="142" width="584" height="246" rx="8" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="1.2"/>
+  <rect x="690" y="142" width="6" height="246" rx="3" fill="#333333" stroke="none" stroke-width="0"/>
+  <text x="708" y="167" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111111" text-anchor="start">2A. Chuẩn hóa Prompt P1 đủ 5 thành phần C.R.A.F.T</text>
+  <text x="708" y="190" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Context: Khách hàng đặt món trên ShopeeFood nhưng quán vừa hết</text>
+  <text x="708" y="209" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   giờ nhận đơn (sau 21:30).</text>
+  <text x="708" y="228" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Role: Chuyên gia UX Copywriter cho ứng dụng giao đồ ăn tại Việt</text>
+  <text x="708" y="247" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   Nam.</text>
+  <text x="708" y="266" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Action: Viết thông báo báo quán đã nghỉ và hướng dẫn khách xem</text>
+  <text x="708" y="285" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   các quán tương tự đang mở.</text>
+  <text x="708" y="304" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Format: 1 câu thông báo tiếng Việt, tối đa 60 ký tự (tính cả dấu</text>
+  <text x="708" y="323" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   cách và dấu câu), không chứa mã lỗi kỹ thuật.</text>
+  <text x="708" y="342" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Tone: Lịch sự, đồng cảm, tự nhiên, tuyệt đối không đổ lỗi cho</text>
+  <text x="708" y="361" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   khách hàng.</text>
+  <rect x="690" y="402" width="584" height="189" rx="8" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="1.2"/>
+  <rect x="690" y="402" width="6" height="189" rx="3" fill="#333333" stroke="none" stroke-width="0"/>
+  <text x="708" y="427" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111111" text-anchor="start">2B. Ba nội dung D1, D2, D3 sau khi biên tập chuẩn</text>
+  <text x="708" y="450" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• D1 mới (Nhắc ưu đãi ≤ 60 ký tự): &quot;Mua thêm 36.000đ để được giảm</text>
+  <text x="708" y="469" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   15.000đ phí giao hàng!&quot; -&gt; 52/60 ký tự (Đúng số thiếu 36.000đ).</text>
+  <text x="708" y="488" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• D2 mới (Nút CTA ≤ 20 ký tự): &quot;Đặt đơn - 80.000đ&quot; -&gt; 17/20 ký tự</text>
+  <text x="708" y="507" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   (Rõ hành động &amp; tổng đơn 80.000đ).</text>
+  <text x="708" y="526" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• D3 mới (Báo đóng cửa ≤ 60 ký tự): &quot;Quán đã nghỉ bán hôm nay. Xem</text>
+  <text x="708" y="545" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   ngay các quán tương tự nhé!&quot; -&gt; 57/60 ký tự (Không đổ lỗi, không</text>
+  <text x="708" y="564" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   mã lỗi, có lối ra).</text>
+</svg>

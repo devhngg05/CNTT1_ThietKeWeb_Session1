@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="880" viewBox="0 0 1360 880">
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D8D8D8"/>
+    </pattern>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="1360" height="880" fill="#F3F4F6"/>
+  <rect width="1360" height="880" fill="url(#dotgrid)"/>
+  <rect x="24" y="18" width="1312" height="58" rx="10" fill="#111111"/>
+  <text x="44" y="44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF">[Tên Lớp]_IT103_Session01_Ex14</text>
+  <text x="44" y="64" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" fill="#CCCCCC">Bài 1.14: Thiết kế màn hình Kho voucher của tôi (Heuristic #1, #5)</text>
+  <rect x="28" y="90" width="508" height="24" rx="5" fill="#222222" stroke="#111111" stroke-width="1"/>
+  <text x="40" y="107" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="start">Khung Tính toán số liệu (Giỏ 85.000đ) &amp; Microcopy thẻ V1, V2</text>
+  <rect x="28" y="118" width="560" height="730" rx="12" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1.5"/>
+  <rect x="46" y="142" width="524" height="265" rx="8" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="1.2"/>
+  <rect x="46" y="142" width="6" height="265" rx="3" fill="#333333" stroke="none" stroke-width="0"/>
+  <text x="64" y="167" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111111" text-anchor="start">Bước 1: Tính toán cho giỏ hàng 85.000đ (đặt lúc 12:10)</text>
+  <text x="64" y="190" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Voucher V1 (Giảm 15k ship. đơn từ 100k): Chưa đủ điều</text>
+  <text x="64" y="209" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   kiện. còn thiếu 100.000đ - 85.000đ = 15.000đ tiền món.</text>
+  <text x="64" y="228" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Voucher V2 (Giảm 10% món. tối đa 20k. đơn từ 60k): ĐỦ</text>
+  <text x="64" y="247" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   ĐIỀU KIỆN (85.000đ ≥ 60.000đ). Mức giảm 10% = 85.000đ ×</text>
+  <text x="64" y="266" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   10% = 8.500đ (nhỏ hơn trần 20.000đ).</text>
+  <text x="64" y="285" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Voucher V3 (Giảm 30k món. đơn từ 150k): Chưa đủ điều</text>
+  <text x="64" y="304" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   kiện. còn thiếu 150.000đ - 85.000đ = 65.000đ tiền món.</text>
+  <text x="64" y="323" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Voucher V4 (Giảm 12k): Không dùng được — Đã hết hạn từ</text>
+  <text x="64" y="342" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   hôm qua.</text>
+  <text x="64" y="361" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Voucher V5 (Giảm 20k ship): Không dùng được — Đã hết</text>
+  <text x="64" y="380" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   lượt sử dụng hôm nay.</text>
+  <rect x="46" y="421" width="524" height="189" rx="8" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="1.2"/>
+  <rect x="46" y="421" width="6" height="189" rx="3" fill="#333333" stroke="none" stroke-width="0"/>
+  <text x="64" y="446" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111111" text-anchor="start">Trả lời câu hỏi cộng dồn ưu đãi (Bước 1)</text>
+  <text x="64" y="469" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Nếu khách mua thêm cho giỏ đủ 100.000đ rồi chọn V1: Phí</text>
+  <text x="64" y="488" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   giao hàng chỉ được giảm tổng cộng 15.000đ (1 lần duy</text>
+  <text x="64" y="507" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   nhất).</text>
+  <text x="64" y="526" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Giải thích: Theo quy tắc nghiệp vụ, V1 có cùng quyền lợi</text>
+  <text x="64" y="545" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   với ưu đãi tự động &#x27;đơn từ 100.000đ giảm 15.000đ phí</text>
+  <text x="64" y="564" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   giao&#x27; nên KHÔNG cộng dồn (khách nên chọn V2 để vừa được</text>
+  <text x="64" y="583" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   giảm tự động 15k ship vừa giảm thêm 10% tiền món).</text>
+  <rect x="46" y="624" width="524" height="132" rx="8" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="1.2"/>
+  <rect x="46" y="624" width="6" height="132" rx="3" fill="#333333" stroke="none" stroke-width="0"/>
+  <text x="64" y="649" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111111" text-anchor="start">Bước 3: Câu mô tả trạng thái cho thẻ V1 và V2 (≤ 60 ký tự)</text>
+  <text x="64" y="672" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Thẻ V1: &quot;Mua thêm 15.000đ tiền món để mở khóa mã giảm</text>
+  <text x="64" y="691" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   15.000đ ship.&quot; -&gt; 58/60 ký tự.</text>
+  <text x="64" y="710" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Thẻ V2: &quot;Đủ điều kiện! Áp dụng ngay để giảm 8.500đ cho</text>
+  <text x="64" y="729" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   giỏ hàng.&quot; -&gt; 55/60 ký tự.</text>
+  <rect x="612" y="90" width="468" height="24" rx="5" fill="#222222" stroke="#111111" stroke-width="1"/>
+  <text x="624" y="107" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="start">Khung Wireframe Kho voucher của tôi (Đen - Trắng - Xám)</text>
+  <rect x="612" y="118" width="720" height="730" rx="12" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1.5"/>
+  <text x="972.0" y="142" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#222222" text-anchor="middle">Màn hình Kho voucher của tôi (1 chạm, không gõ mã)</text>
+  <rect x="752" y="152" width="440" height="678" rx="22" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+  <rect x="754" y="154" width="436" height="26" rx="20" fill="#F2F2F2" stroke="none" stroke-width="0"/>
+  <text x="772" y="171" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#333333" text-anchor="start">09:41</text>
+  <text x="1172" y="171" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="bold" fill="#333333" text-anchor="end">LTE  100%</text>
+  <rect x="754" y="180" width="436" height="52" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+  <line x1="752" y1="232" x2="1192" y2="232" stroke="#CCCCCC" stroke-width="1.2"/>
+  <rect x="762" y="182" width="48" height="48" rx="8" fill="#F5F5F5" stroke="#666666" stroke-width="1.2"/>
+  <text x="786" y="211" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">←</text>
+  <text x="786" y="192" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="8" font-weight="normal" fill="#666666" text-anchor="middle">48dp</text>
+  <text x="972.0" y="211" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Kho voucher của tôi</text>
+  <rect x="770" y="240" width="404" height="34" rx="6" fill="#F2F2F2" stroke="#BBBBBB" stroke-width="1"/>
+  <text x="782" y="262" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="start">Giỏ hiện tại: 85.000đ tiền món • Chọn tối đa 01 voucher</text>
+  <text x="770" y="288" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111" text-anchor="start">DÙNG ĐƯỢC NGAY (1)</text>
+  <rect x="770" y="298" width="404" height="92" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+  <rect x="770" y="298" width="68" height="92" rx="10" fill="#222222" stroke="#111111" stroke-width="1"/>
+  <text x="804" y="340" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">V2</text>
+  <text x="804" y="360" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#DDDDDD" text-anchor="middle">-10%</text>
+  <text x="850" y="322" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">Giảm 10% tiền món (tối đa 20.000đ)</text>
+  <text x="850" y="342" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="normal" fill="#222222" text-anchor="start">Đủ điều kiện! Áp dụng ngay để giảm 8.500đ</text>
+  <text x="850" y="358" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="start">cho giỏ hàng. [55/60 ký tự]</text>
+  <rect x="1076" y="320" width="88" height="50" rx="8" fill="#222222" stroke="#111111" stroke-width="2"/>
+  <text x="1120.0" y="350.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Áp dụng</text>
+  <text x="1160" y="316" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-weight="normal" fill="#666666" text-anchor="end">≥48×48dp</text>
+  <text x="770" y="410" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#444444" text-anchor="start">CHƯA DÙNG ĐƯỢC (4)</text>
+  <rect x="770" y="420" width="404" height="78" rx="8" fill="#F8F8F8" stroke="#999999" stroke-width="1.2"/>
+  <text x="784" y="444" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#333333" text-anchor="start">V1 • Giảm 15.000đ phí giao (Đơn từ 100.000đ)</text>
+  <text x="784" y="464" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.8" font-weight="normal" fill="#333333" text-anchor="start">Mua thêm 15.000đ tiền món để mở khóa mã giảm 15.000đ ship.</text>
+  <rect x="784" y="474" width="260" height="8" rx="4" fill="#DDDDDD" stroke="none" stroke-width="0"/>
+  <rect x="784" y="474" width="221" height="8" rx="4" fill="#555555" stroke="none" stroke-width="0"/>
+  <text x="1160" y="482" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#333333" text-anchor="end">Thiếu 15.000đ</text>
+  <rect x="770" y="508" width="404" height="72" rx="8" fill="#F8F8F8" stroke="#999999" stroke-width="1.2"/>
+  <text x="784" y="532" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#333333" text-anchor="start">V3 • Giảm 30.000đ tiền món (Đơn từ 150.000đ)</text>
+  <text x="784" y="553" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="normal" fill="#444444" text-anchor="start">Mua thêm 65.000đ tiền món để dùng mã này.</text>
+  <rect x="784" y="562" width="260" height="8" rx="4" fill="#DDDDDD" stroke="none" stroke-width="0"/>
+  <rect x="784" y="562" width="147" height="8" rx="4" fill="#666666" stroke="none" stroke-width="0"/>
+  <text x="1160" y="568" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#444444" text-anchor="end">Thiếu 65.000đ</text>
+  <rect x="770" y="590" width="404" height="58" rx="8" fill="#EBEBEB" stroke="#BBBBBB" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="784" y="614" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#777777" text-anchor="start">V4 • Giảm 12.000đ tiền món (Không giới hạn đơn)</text>
+  <text x="784" y="633" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#888888" text-anchor="start">Đã hết hạn sử dụng từ hôm qua</text>
+  <rect x="1092" y="606" width="70" height="26" rx="5" fill="#D8D8D8" stroke="#888888" stroke-width="1"/>
+  <text x="1127" y="623" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="middle">Hết hạn</text>
+  <rect x="770" y="658" width="404" height="58" rx="8" fill="#EBEBEB" stroke="#BBBBBB" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="784" y="682" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#777777" text-anchor="start">V5 • Giảm 20.000đ phí giao hàng</text>
+  <text x="784" y="701" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#888888" text-anchor="start">Đã hết lượt sử dụng trong ngày hôm nay</text>
+  <rect x="1092" y="674" width="70" height="26" rx="5" fill="#D8D8D8" stroke="#888888" stroke-width="1"/>
+  <text x="1127" y="691" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#555555" text-anchor="middle">Hết lượt</text>
+</svg>

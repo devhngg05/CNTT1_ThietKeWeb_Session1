@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="860" viewBox="0 0 1320 860">
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D8D8D8"/>
+    </pattern>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="1320" height="860" fill="#F3F4F6"/>
+  <rect width="1320" height="860" fill="url(#dotgrid)"/>
+  <rect x="24" y="18" width="1272" height="58" rx="10" fill="#111111"/>
+  <text x="44" y="44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF">[Tên Lớp]_IT103_Session01_Ex04</text>
+  <text x="44" y="64" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" fill="#CCCCCC">Bài 1.4: Rà soát wireframe màn hình theo dõi đơn (Heuristic #1, #3, #5)</text>
+  <rect x="28" y="90" width="364" height="24" rx="5" fill="#222222" stroke="#111111" stroke-width="1"/>
+  <text x="40" y="107" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="start">Phần Bài làm: Wireframe Low-Fidelity chuẩn</text>
+  <rect x="28" y="118" width="490" height="710" rx="12" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1.5"/>
+  <text x="273.0" y="144" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#222222" text-anchor="middle">Màn hình Theo dõi đơn hàng (Đen - Trắng - Xám)</text>
+  <rect x="83" y="154" width="380" height="654" rx="22" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+  <rect x="85" y="156" width="376" height="26" rx="20" fill="#F2F2F2" stroke="none" stroke-width="0"/>
+  <text x="103" y="173" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#333333" text-anchor="start">09:41</text>
+  <text x="443" y="173" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="bold" fill="#333333" text-anchor="end">LTE  100%</text>
+  <rect x="85" y="182" width="376" height="52" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+  <line x1="83" y1="234" x2="463" y2="234" stroke="#CCCCCC" stroke-width="1.2"/>
+  <rect x="93" y="184" width="48" height="48" rx="8" fill="#F5F5F5" stroke="#666666" stroke-width="1.2"/>
+  <text x="117" y="213" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">←</text>
+  <text x="117" y="194" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="8" font-weight="normal" fill="#666666" text-anchor="middle">48dp</text>
+  <text x="273.0" y="213" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Theo dõi đơn hàng</text>
+  <rect x="103" y="244" width="340" height="108" rx="6" fill="#EBEBEB" stroke="#555555" stroke-width="1.5"/>
+  <line x1="103" y1="244" x2="443" y2="352" stroke="#999999" stroke-width="1"/>
+  <line x1="443" y1="244" x2="103" y2="352" stroke="#999999" stroke-width="1"/>
+  <rect x="156.5" y="287.0" width="233" height="22" rx="4" fill="#FFFFFF" stroke="#555555" stroke-width="1"/>
+  <text x="273.0" y="302.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#222222" text-anchor="middle">[IMG] Bản đồ lộ trình giao hàng</text>
+  <rect x="103" y="366" width="340" height="168" rx="8" fill="#FAFAFA" stroke="#CCCCCC" stroke-width="1.2"/>
+  <text x="119" y="390" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111" text-anchor="start">Trạng thái: Quán đang chuẩn bị món</text>
+  <text x="119" y="409" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#444444" text-anchor="start">Dự kiến giao tới: Còn 18 phút (12:45)</text>
+  <text x="123" y="434" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#555555" text-anchor="start">[✓] 1. Chờ quán xác nhận (Đã xong)</text>
+  <text x="123" y="458" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="start">[●] 2. Quán đang chuẩn bị món (Hiện tại)</text>
+  <text x="123" y="482" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#888888" text-anchor="start">[○] 3. Tài xế đang đến quán</text>
+  <text x="123" y="506" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#888888" text-anchor="start">[○] 4. Đang giao hàng</text>
+  <rect x="103" y="548" width="340" height="88" rx="8" fill="#FFFFFF" stroke="#333333" stroke-width="1.3"/>
+  <rect x="115" y="564" width="54" height="54" rx="6" fill="#EBEBEB" stroke="#555555" stroke-width="1.5"/>
+  <line x1="115" y1="564" x2="169" y2="618" stroke="#999999" stroke-width="1"/>
+  <line x1="169" y1="564" x2="115" y2="618" stroke="#999999" stroke-width="1"/>
+  <rect x="114.0" y="580.0" width="56" height="22" rx="4" fill="#FFFFFF" stroke="#555555" stroke-width="1"/>
+  <text x="142.0" y="595.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#222222" text-anchor="middle">[IMG]</text>
+  <text x="180" y="583" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">Tài xế: Trần Minh Hoàng</text>
+  <text x="180" y="602" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="start">Biển số: 59X3-682.41 • 4.9 ★</text>
+  <rect x="322" y="570" width="54" height="50" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+  <text x="349.0" y="600.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111" text-anchor="middle">Gọi</text>
+  <text x="372" y="566" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-weight="normal" fill="#666666" text-anchor="end">≥48×48dp</text>
+  <rect x="382" y="570" width="54" height="50" rx="8" fill="#FFFFFF" stroke="#222222" stroke-width="1.8"/>
+  <text x="409.0" y="600.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111" text-anchor="middle">Chat</text>
+  <rect x="103" y="652" width="340" height="48" rx="8" fill="#222222" stroke="#111111" stroke-width="2"/>
+  <text x="273.0" y="681.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Liên hệ hỗ trợ</text>
+  <text x="439" y="648" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-weight="normal" fill="#666666" text-anchor="end">≥48×48dp</text>
+  <rect x="103" y="724" width="340" height="48" rx="8" fill="#E5E5E5" stroke="#999999" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="273.0" y="753.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#777777" text-anchor="middle">Hủy đơn (Đã khóa)</text>
+  <text x="273" y="788" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="normal" fill="#666666" text-anchor="middle">Quán đang nấu món, không thể tự hủy. Cần hỗ trợ hãy bấm nút trên.</text>
+  <rect x="544" y="90" width="476" height="24" rx="5" fill="#222222" stroke="#111111" stroke-width="1"/>
+  <text x="556" y="107" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="start">Phần Ghi chú: Danh sách 4 lỗi thiết kế &amp; Phân tích UI/UX</text>
+  <rect x="544" y="118" width="748" height="710" rx="12" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1.5"/>
+  <rect x="564" y="142" width="708" height="360" rx="8" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="1.2"/>
+  <rect x="564" y="142" width="6" height="360" rx="3" fill="#333333" stroke="none" stroke-width="0"/>
+  <text x="582" y="167" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111111" text-anchor="start">Bước 1: Liệt kê các lỗi thiết kế trong bản wireframe cũ</text>
+  <text x="582" y="190" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Lỗi 1 (Thanh tiêu đề &#x27;Order Tracking&#x27; &amp; thiếu nút Back + tô màu cam): Thiếu</text>
+  <text x="582" y="209" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   nút Quay lại khiến khách bị kẹt trong màn hình -&gt; Vi phạm Heuristic #3</text>
+  <text x="582" y="228" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   (Quyền tự do &amp; kiểm soát); dùng tiếng Anh (vi phạm Heuristic #2) và tô màu</text>
+  <text x="582" y="247" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   cam đậm lòe loẹt sai quy chuẩn Wireframe Low-Fidelity (chỉ dùng Đen - Trắng</text>
+  <text x="582" y="266" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   - Xám).</text>
+  <text x="582" y="285" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Lỗi 2 (Tiến trình chỉ ghi chữ tĩnh &#x27;Processing...&#x27;): Không hiển thị rõ đơn</text>
+  <text x="582" y="304" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   đang ở chặng nào trong 4 chặng và còn bao nhiêu phút giao tới -&gt; Vi phạm</text>
+  <text x="582" y="323" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   Heuristic #1 (Hiển thị trạng thái hệ thống).</text>
+  <text x="582" y="342" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Lỗi 3 (Khối tài xế ghi &#x27;Lorem Ipsum&#x27; &amp; nút Gọi/Nhắn tin 32×32 dp): Dùng văn</text>
+  <text x="582" y="361" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   bản giả sai quy chuẩn nội dung thật; kích thước nút 32×32 dp nhỏ hơn chuẩn</text>
+  <text x="582" y="380" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   vùng chạm tối thiểu trên di động (48×48 dp Android / 44×44 pt iOS), dễ bấm</text>
+  <text x="582" y="399" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   trượt.</text>
+  <text x="582" y="418" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Lỗi 4 (Đáy màn hình mở tự do nút &#x27;Hủy đơn&#x27; đặt sát cạnh &#x27;Liên hệ hỗ trợ&#x27;):</text>
+  <text x="582" y="437" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   Quán đã sang chặng 2 (đang chuẩn bị món) nhưng vẫn cho bấm tự hủy và đặt sát</text>
+  <text x="582" y="456" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   nút hỗ trợ gây bấm nhầm -&gt; Vi phạm Heuristic #5 (Phòng ngừa lỗi) và sai quy</text>
+  <text x="582" y="475" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   tắc nghiệp vụ hủy đơn.</text>
+  <rect x="564" y="516" width="708" height="132" rx="8" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="1.2"/>
+  <rect x="564" y="516" width="6" height="132" rx="3" fill="#333333" stroke="none" stroke-width="0"/>
+  <text x="582" y="541" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111111" text-anchor="start">Bước 3: Phân biệt UI và UX (Giải thích 1 câu)</text>
+  <text x="582" y="564" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Phạm vi: Thuộc thiết kế UX (User Experience).</text>
+  <text x="582" y="583" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Giải thích (1 câu): Việc khóa nút Hủy đơn khi quán đã chế biến và đặt tách</text>
+  <text x="582" y="602" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   biệt khỏi nút Liên hệ hỗ trợ là giải pháp kiểm soát logic nghiệp vụ và phòng</text>
+  <text x="582" y="621" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   ngừa thao tác bấm nhầm nghiêm trọng của người dùng, nên thuộc phạm vi UX.</text>
+</svg>

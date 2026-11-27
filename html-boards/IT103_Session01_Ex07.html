@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>[Tên Lớp]_IT103_Session01_Ex07 — Thiết kế tính năng Đặt lại đơn cũ</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Inter, system-ui, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #111111;
+      color: #ffffff;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #333;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      background: #374151;
+      color: #f9fafb;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    button, .btn-nav {
+      background: #ffffff;
+      color: #111111;
+      border: 1px solid #d1d5db;
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    button:hover, .btn-nav:hover { background: #e5e7eb; }
+    button.primary { background: #2563eb; color: #fff; border-color: #1d4ed8; }
+    button.primary:hover { background: #1d4ed8; }
+    main {
+      max-width: 1460px;
+      margin: 20px auto 48px;
+      padding: 0 20px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .svg-wrap {
+      overflow-x: auto;
+      background: #e5e7eb;
+      border-radius: 10px;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+    }
+    .svg-wrap svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 8px;
+    }
+    h1 { font-size: 22px; margin-top: 0; }
+    h2 { font-size: 18px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; margin-top: 24px; }
+    h3 { font-size: 15.5px; margin-top: 18px; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+    th, td { border: 1px solid #d1d5db; padding: 9px 12px; text-align: left; vertical-align: top; }
+    th { background: #f3f4f6; font-weight: 700; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    pre.code-block { background: #1f2937; color: #f9fafb; padding: 14px; border-radius: 8px; overflow-x: auto; }
+    pre.code-block code { background: none; color: inherit; padding: 0; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    @media print {
+      header { position: static; background: #fff; color: #000; border-bottom: 2px solid #000; }
+      .toolbar { display: none; }
+      body { background: #fff; }
+      .panel { border: none; padding: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <a class="btn-nav" href="../index.html">⌂ Tổng hợp 15 bài</a>
+      <span class="badge">1.7 • MEDIUM</span>
+      <strong id="boardTitle">[Tên Lớp]_IT103_Session01_Ex07</strong>
+    </div>
+    <div class="toolbar">
+      <input id="classInput" type="text" placeholder="Nhập Tên Lớp (VD: CNTT01)" style="padding:6px 10px;border-radius:6px;border:1px solid #555;font-size:13px;width:180px;"/>
+      <button class="primary" onclick="copyFigJamSVG()">Copy SVG dán vào FigJam</button>
+      <button onclick="copyMarkdown()">Copy nội dung (Docs / Notion)</button>
+      <button onclick="window.print()">In / Xuất PDF</button>
+      <a class="btn-nav" href="IT103_Session01_Ex06.html">← Ex06</a>
+      <a class="btn-nav" href="IT103_Session01_Ex08.html">Ex08 →</a>
+    </div>
+  </header>
+  <main>
+    <section class="panel">
+      <h2 style="margin-top:0">Bảng trực quan FigJam (User Flow &amp; Wireframe Low-Fidelity)</h2>
+      <p style="margin-top:0;color:#4b5563;font-size:13.5px;">
+        Mẹo nộp FigJam nhanh: Bấm nút <strong>"Copy SVG dán vào FigJam"</strong> ở thanh trên rồi nhấn <code>Ctrl + V</code> trực tiếp trong bảng FigJam (hoặc kéo thả file <code>../figjam-svg/IT103_Session01_Ex07.svg</code> vào FigJam) để nhận toàn bộ khung, mũi tên và wireframe chỉnh sửa được.
+      </p>
+      <div class="svg-wrap" id="svgContainer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="1360" height="860" viewBox="0 0 1360 860">
+  <defs>
+    <pattern id="dotgrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D8D8D8"/>
+    </pattern>
+    <marker id="arrowhead" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#111111"/>
+    </marker>
+  </defs>
+  <rect width="1360" height="860" fill="#F3F4F6"/>
+  <rect width="1360" height="860" fill="url(#dotgrid)"/>
+  <rect x="24" y="18" width="1312" height="58" rx="10" fill="#111111"/>
+  <text x="44" y="44" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="bold" fill="#FFFFFF">[Tên Lớp]_IT103_Session01_Ex07</text>
+  <text x="44" y="64" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" fill="#CCCCCC">Bài 1.7: Thiết kế tính năng Đặt lại đơn cũ (Heuristic #1, #10)</text>
+  <rect x="28" y="90" width="564" height="24" rx="5" fill="#222222" stroke="#111111" stroke-width="1"/>
+  <text x="40" y="107" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="start">Khung Bài làm: User Flow (6 ô, 1 hình thoi) &amp; Wireframe Xem lại giỏ</text>
+  <rect x="28" y="118" width="900" height="710" rx="12" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1.5"/>
+  <rect x="44" y="134" width="520" height="36" rx="6" fill="#FAFAFA" stroke="#CCCCCC" stroke-width="1"/>
+  <text x="56" y="156" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#333333" text-anchor="start">Chú giải 4 ký hiệu chuẩn:</text>
+  <rect x="209" y="143" width="52" height="18" rx="9" fill="#F2F2F2" stroke="#111111" stroke-width="1.3"/>
+  <text x="267" y="156" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#333333" text-anchor="start">Bắt đầu/Kết thúc</text>
+  <rect x="362" y="143" width="28" height="18" rx="3" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+  <text x="396" y="156" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#333333" text-anchor="start">Thao tác/Màn hình</text>
+  <polygon points="506,142 522,152 506,162 490,152" fill="#EAEAEA" stroke="#111111" stroke-width="1.3"/>
+  <text x="528" y="156" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#333333" text-anchor="start">Rẽ nhánh</text>
+  <text x="260" y="194" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="middle">Bước 2: User Flow Đặt lại đơn cũ (Đúng 6 ô, 1 hình thoi)</text>
+  <rect x="145.0" y="214.0" width="230" height="44" rx="22.0" fill="#F2F2F2" stroke="#111111" stroke-width="2"/>
+  <text x="260" y="240" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111" text-anchor="middle">1. Bấm &#x27;Đặt lại đơn&#x27; (Lịch sử)</text>
+  <polygon points="260,295.0 365.0,336 260,377.0 155.0,336" fill="#EAEAEA" stroke="#111111" stroke-width="2"/>
+  <text x="260" y="340.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="middle">2. Món còn hàng?</text>
+  <rect x="47.5" y="428.0" width="195" height="56" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+  <text x="145" y="452" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">3. Loại món hết &amp; Gắn thông</text>
+  <text x="145" y="468" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">báo</text>
+  <rect x="277.5" y="428.0" width="195" height="56" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+  <text x="375" y="452" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">4. Giữ món &amp; Cập nhật giá</text>
+  <text x="375" y="468" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">mới</text>
+  <rect x="145.0" y="551.0" width="230" height="50" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+  <text x="260" y="580" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#111111" text-anchor="middle">5. Màn hình Xem lại giỏ</text>
+  <rect x="145.0" y="653.0" width="230" height="46" rx="23.0" fill="#F2F2F2" stroke="#111111" stroke-width="2"/>
+  <text x="260" y="680" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111" text-anchor="middle">6. Đặt đơn (123.000đ)</text>
+  <polyline points="260,258 260,295" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrowhead)"/>
+  <polyline points="155,336 145,336 145,428" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrowhead)"/>
+  <rect x="128.0" y="371" width="34" height="19" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
+  <text x="145" y="385" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle">Hết</text>
+  <polyline points="365,336 375,336 375,428" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrowhead)"/>
+  <rect x="358.0" y="371" width="34" height="19" rx="4" fill="#FFFFFF" stroke="#666666" stroke-width="1"/>
+  <text x="375" y="385" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#111111" text-anchor="middle">Còn</text>
+  <polyline points="145,484 145,530 220,551" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrowhead)"/>
+  <polyline points="375,484 375,530 300,551" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrowhead)"/>
+  <polyline points="260,601 260,653" fill="none" stroke="#111111" stroke-width="1.8" marker-end="url(#arrowhead)"/>
+  <text x="712.5" y="152" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#222222" text-anchor="middle">Bước 3: Wireframe Màn hình Xem lại giỏ</text>
+  <rect x="525" y="162" width="375" height="642" rx="22" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+  <rect x="527" y="164" width="371" height="26" rx="20" fill="#F2F2F2" stroke="none" stroke-width="0"/>
+  <text x="545" y="181" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#333333" text-anchor="start">09:41</text>
+  <text x="880" y="181" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="bold" fill="#333333" text-anchor="end">LTE  100%</text>
+  <rect x="527" y="190" width="371" height="52" rx="0" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+  <line x1="525" y1="242" x2="900" y2="242" stroke="#CCCCCC" stroke-width="1.2"/>
+  <rect x="535" y="192" width="48" height="48" rx="8" fill="#F5F5F5" stroke="#666666" stroke-width="1.2"/>
+  <text x="559" y="221" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">←</text>
+  <text x="559" y="202" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="8" font-weight="normal" fill="#666666" text-anchor="middle">48dp</text>
+  <text x="712.5" y="221" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="middle">Xem lại giỏ hàng</text>
+  <rect x="543" y="252" width="339" height="52" rx="8" fill="#EFEFEF" stroke="#333333" stroke-width="1.4"/>
+  <text x="555" y="274" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="start">[!] Trà đá (5.000đ) đã tạm hết hàng hôm nay</text>
+  <text x="555" y="292" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="normal" fill="#444444" text-anchor="start">    và đã được tự động gỡ khỏi giỏ của bạn.</text>
+  <rect x="543" y="316" width="339" height="78" rx="8" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1.2"/>
+  <rect x="553" y="329" width="52" height="52" rx="6" fill="#EBEBEB" stroke="#555555" stroke-width="1.5"/>
+  <line x1="553" y1="329" x2="605" y2="381" stroke="#999999" stroke-width="1"/>
+  <line x1="605" y1="329" x2="553" y2="381" stroke="#999999" stroke-width="1"/>
+  <rect x="551.0" y="344.0" width="56" height="22" rx="4" fill="#FFFFFF" stroke="#555555" stroke-width="1"/>
+  <text x="579.0" y="359.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#222222" text-anchor="middle">[IMG]</text>
+  <text x="615" y="342" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">Cơm gà xối mỡ (x2)</text>
+  <text x="615" y="362" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#777777" text-anchor="start">45.000đ</text>
+  <line x1="614" y1="358" x2="663" y2="358" stroke="#555555" stroke-width="1.5"/>
+  <text x="670" y="362" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111" text-anchor="start">→ 48.000đ/phần</text>
+  <text x="615" y="380" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#555555" text-anchor="start" font-style="italic">Giá tăng +3.000đ/phần so với đơn cũ</text>
+  <text x="870" y="352" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="end">96.000đ</text>
+  <rect x="543" y="404" width="339" height="58" rx="8" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1.2"/>
+  <rect x="553" y="411" width="44" height="44" rx="6" fill="#EBEBEB" stroke="#555555" stroke-width="1.5"/>
+  <line x1="553" y1="411" x2="597" y2="455" stroke="#999999" stroke-width="1"/>
+  <line x1="597" y1="411" x2="553" y2="455" stroke="#999999" stroke-width="1"/>
+  <rect x="547.0" y="422.0" width="56" height="22" rx="4" fill="#FFFFFF" stroke="#555555" stroke-width="1"/>
+  <text x="575.0" y="437.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#222222" text-anchor="middle">[IMG]</text>
+  <text x="615" y="430" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="start">Nước cam tươi (x1)</text>
+  <text x="615" y="448" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="normal" fill="#555555" text-anchor="start">20.000đ/ly (Giá không đổi)</text>
+  <text x="870" y="438" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="end">20.000đ</text>
+  <rect x="543" y="474" width="339" height="152" rx="8" fill="#FAFAFA" stroke="#333333" stroke-width="1.3"/>
+  <text x="557" y="499" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#111111" text-anchor="start">Tiền món (3 phần)</text>
+  <text x="868" y="499" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#111111" text-anchor="end">116.000đ</text>
+  <text x="557" y="525" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#111111" text-anchor="start">Phí giao hàng (14:00 - giờ thường)</text>
+  <text x="868" y="525" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#111111" text-anchor="end">22.000đ</text>
+  <text x="557" y="551" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111" text-anchor="start">Giảm phí giao hàng (Đơn ≥ 100k)</text>
+  <text x="868" y="551" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111" text-anchor="end">-15.000đ</text>
+  <line x1="557" y1="569" x2="868" y2="569" stroke="#222222" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="557" y="598" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#111111" text-anchor="start">Tổng thanh toán</text>
+  <text x="868" y="598" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="bold" fill="#111111" text-anchor="end">123.000đ</text>
+  <rect x="543" y="642" width="339" height="50" rx="8" fill="#222222" stroke="#111111" stroke-width="2"/>
+  <text x="712.5" y="672.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Đặt đơn - 123.000đ</text>
+  <text x="878" y="638" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="9" font-weight="normal" fill="#666666" text-anchor="end">≥48×48dp</text>
+  <rect x="952" y="90" width="292" height="24" rx="5" fill="#222222" stroke="#111111" stroke-width="1"/>
+  <text x="964" y="107" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="start">Khung Ghi chú: Phép tính (Bước 1)</text>
+  <rect x="952" y="118" width="380" height="710" rx="12" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1.5"/>
+  <rect x="968" y="144" width="348" height="189" rx="8" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="1.2"/>
+  <rect x="968" y="144" width="6" height="189" rx="3" fill="#333333" stroke="none" stroke-width="0"/>
+  <text x="986" y="169" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111111" text-anchor="start">1. Biến động món so với đơn cũ</text>
+  <text x="986" y="192" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Cơm gà (x2): 45.000đ -&gt; 48.000đ/phần =</text>
+  <text x="986" y="211" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   2 × 48.000đ = 96.000đ.</text>
+  <text x="986" y="230" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Nước cam (x1): Giữ nguyên 20.000đ.</text>
+  <text x="986" y="249" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Trà đá (x1 - 5.000đ): Tạm hết hàng -&gt;</text>
+  <text x="986" y="268" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   Tự động loại khỏi giỏ (0đ).</text>
+  <text x="986" y="287" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Tổng tiền món thực tế: 96.000đ +</text>
+  <text x="986" y="306" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   20.000đ = 116.000đ.</text>
+  <rect x="968" y="347" width="348" height="189" rx="8" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="1.2"/>
+  <rect x="968" y="347" width="6" height="189" rx="3" fill="#333333" stroke="none" stroke-width="0"/>
+  <text x="986" y="372" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111111" text-anchor="start">2. Phí giao hàng &amp; Điều kiện ưu đãi</text>
+  <text x="986" y="395" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Đặt lúc 14:00 (giờ thường, ngoài khung</text>
+  <text x="986" y="414" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   11-13h và 18-20h) -&gt; Phụ phí cao điểm:</text>
+  <text x="986" y="433" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   0đ.</text>
+  <text x="986" y="452" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Phí giao hàng tiêu chuẩn: 22.000đ.</text>
+  <text x="986" y="471" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Xét ưu đãi: Tiền món 116.000đ ≥</text>
+  <text x="986" y="490" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   100.000đ -&gt; Đủ điều kiện giảm 15.000đ</text>
+  <text x="986" y="509" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   phí giao hàng.</text>
+  <rect x="968" y="550" width="348" height="151" rx="8" fill="#F8F8F8" stroke="#CCCCCC" stroke-width="1.2"/>
+  <rect x="968" y="550" width="6" height="151" rx="3" fill="#333333" stroke="none" stroke-width="0"/>
+  <text x="986" y="575" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#111111" text-anchor="start">3. Tổng thanh toán cuối cùng</text>
+  <text x="986" y="598" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Công thức: 116.000đ + 22.000đ -</text>
+  <text x="986" y="617" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   15.000đ = 123.000đ.</text>
+  <text x="986" y="636" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">• Nhãn nút đặt đơn đáy màn hình: &#x27;Đặt</text>
+  <text x="986" y="655" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   đơn - 123.000đ&#x27; (18/20 ký tự, kích</text>
+  <text x="986" y="674" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#222222" text-anchor="start">   thước ≥ 48×48 dp).</text>
+</svg>
+
+      </div>
+    </section>
+    <section class="panel" id="docContent">
+      <h1>[Tên Lớp]_IT103_Session01_Ex07 — Thiết kế tính năng Đặt lại đơn cũ</h1>
+<ul>
+<li><strong>Mã bài:</strong> <code>6aebd4746f2da94ee27f3d7e</code> | <strong>Độ khó:</strong> <code>MEDIUM</code></li>
+<li><strong>Tên bảng FigJam:</strong> <code>[Tên Lớp]_IT103_Session01_Ex07</code></li>
+<li><strong>Bố cục:</strong> 2 khung <code>Bài làm</code> (User Flow + Wireframe) và <code>Ghi chú</code> (Phép tính)</li>
+</ul>
+<hr/>
+<h2>Khung <code>Ghi chú</code> — Bước 1: Tính tiền chi tiết</h2>
+<p>1. <strong>Xử lý trạng thái &amp; giá từng món hôm nay:</strong></p>
+<ul>
+<li><strong>Trà đá (1 ly, giá cũ 5.000đ):</strong> Quán tạm hết hàng → tự động gỡ khỏi giỏ (<code>0đ</code>) kèm thông báo đầu màn hình.</li>
+<li><strong>Cơm gà (2 phần):</strong> Tăng từ <code>45.000đ</code> lên <code>48.000đ/phần</code> → <code>2 × 48.000đ = 96.000đ</code>.</li>
+<li><strong>Nước cam (1 ly):</strong> Giá không đổi → <code>1 × 20.000đ = 20.000đ</code>.</li>
+<li><strong>Tổng tiền món thực tế:</strong> <code>96.000đ + 20.000đ = 116.000đ</code>.</li>
+</ul>
+<p>2. <strong>Phí giao hàng &amp; Điều kiện ưu đãi:</strong></p>
+<ul>
+<li>Đặt lúc <code>14:00</code> (ngoài giờ cao điểm) → Phụ phí cao điểm = <code>0đ</code>; Phí giao hàng tiêu chuẩn = <code>22.000đ</code>.</li>
+<li>Tiền món <code>116.000đ ≥ 100.000đ</code> → <strong>Đủ điều kiện được giảm <code>15.000đ</code> phí giao hàng</strong>.</li>
+</ul>
+<p>3. <strong>Tổng thanh toán cuối cùng:</strong></p>
+<p><code>116.000đ (Tiền món) + 22.000đ (Phí giao hàng) - 15.000đ (Giảm phí giao hàng) = 123.000đ</code>.</p>
+<hr/>
+<h2>Khung <code>Bài làm</code></h2>
+<h3>Bước 2: User Flow ngắn (Đúng 6 ô, 1 hình thoi)</h3>
+<pre class="code-block" data-lang="mermaid"><code>
+flowchart TD
+    N1([&quot;1. Bấm &#x27;Đặt lại đơn&#x27; (Lịch sử đơn)&quot;]) --&gt; N2{&quot;2. Món còn hàng?&quot;}
+    N2 -- &quot;Hết&quot; --&gt; N3[&quot;3. Loại món hết khỏi giỏ &amp; Hiện thông báo&quot;]
+    N2 -- &quot;Còn&quot; --&gt; N4[&quot;4. Giữ món &amp; Cập nhật giá mới&quot;]
+    N3 --&gt; N5[&quot;5. Màn hình Xem lại giỏ&quot;]
+    N4 --&gt; N5
+    N5 --&gt; N6([&quot;6. Xác nhận Đặt đơn (123.000đ)&quot;])
+</code></pre>
+<h3>Bước 3: Đặc tả Wireframe màn hình <code>Xem lại giỏ</code> (Đen - Trắng - Xám)</h3>
+<ul>
+<li><strong>Thông báo đầu giỏ (Heuristic #1 &amp; #10):</strong> <code>[!] Trà đá (5.000đ) đã tạm hết hàng hôm nay và được gỡ khỏi giỏ của bạn.</code></li>
+<li><strong>Danh sách món:</strong></li>
+<li><code>[IMG]</code> <strong>Cơm gà xối mỡ (x2):</strong> Giá cũ gạch ngang <del><code>45.000đ</code></del> → Giá mới <strong><code>48.000đ/phần</code></strong> <em>(Ghi chú: Giá tăng +3.000đ/phần)</em> — Thành tiền: <code>96.000đ</code></li>
+<li><code>[IMG]</code> <strong>Nước cam tươi (x1):</strong> <code>20.000đ/ly</code> <em>(Giá không đổi)</em> — Thành tiền: <code>20.000đ</code></li>
+<li><strong>Chi tiết thanh toán:</strong></li>
+<li>Tiền món: <code>116.000đ</code></li>
+<li>Phí giao hàng: <code>22.000đ</code></li>
+<li>Giảm phí giao hàng (Đơn từ 100.000đ): <code>-15.000đ</code></li>
+<li><strong>Tổng thanh toán:</strong> <strong><code>123.000đ</code></strong></li>
+<li><strong>Nút đáy màn hình (<code>≥ 48 × 48 dp</code>):</strong> <code>Đặt đơn - 123.000đ</code> (<code>18</code> ký tự).</li>
+</ul>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script>
+    const RAW_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1360\" height=\"860\" viewBox=\"0 0 1360 860\">\n  <defs>\n    <pattern id=\"dotgrid\" width=\"24\" height=\"24\" patternUnits=\"userSpaceOnUse\">\n      <circle cx=\"2\" cy=\"2\" r=\"1.2\" fill=\"#D8D8D8\"/>\n    </pattern>\n    <marker id=\"arrowhead\" markerWidth=\"10\" markerHeight=\"8\" refX=\"9\" refY=\"4\" orient=\"auto\">\n      <polygon points=\"0 0, 10 4, 0 8\" fill=\"#111111\"/>\n    </marker>\n  </defs>\n  <rect width=\"1360\" height=\"860\" fill=\"#F3F4F6\"/>\n  <rect width=\"1360\" height=\"860\" fill=\"url(#dotgrid)\"/>\n  <rect x=\"24\" y=\"18\" width=\"1312\" height=\"58\" rx=\"10\" fill=\"#111111\"/>\n  <text x=\"44\" y=\"44\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"18\" font-weight=\"bold\" fill=\"#FFFFFF\">[T\u00ean L\u1edbp]_IT103_Session01_Ex07</text>\n  <text x=\"44\" y=\"64\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12.5\" fill=\"#CCCCCC\">B\u00e0i 1.7: Thi\u1ebft k\u1ebf t\u00ednh n\u0103ng \u0110\u1eb7t l\u1ea1i \u0111\u01a1n c\u0169 (Heuristic #1, #10)</text>\n  <rect x=\"28\" y=\"90\" width=\"564\" height=\"24\" rx=\"5\" fill=\"#222222\" stroke=\"#111111\" stroke-width=\"1\"/>\n  <text x=\"40\" y=\"107\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#FFFFFF\" text-anchor=\"start\">Khung B\u00e0i l\u00e0m: User Flow (6 \u00f4, 1 h\u00ecnh thoi) &amp; Wireframe Xem l\u1ea1i gi\u1ecf</text>\n  <rect x=\"28\" y=\"118\" width=\"900\" height=\"710\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#BBBBBB\" stroke-width=\"1.5\"/>\n  <rect x=\"44\" y=\"134\" width=\"520\" height=\"36\" rx=\"6\" fill=\"#FAFAFA\" stroke=\"#CCCCCC\" stroke-width=\"1\"/>\n  <text x=\"56\" y=\"156\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#333333\" text-anchor=\"start\">Ch\u00fa gi\u1ea3i 4 k\u00fd hi\u1ec7u chu\u1ea9n:</text>\n  <rect x=\"209\" y=\"143\" width=\"52\" height=\"18\" rx=\"9\" fill=\"#F2F2F2\" stroke=\"#111111\" stroke-width=\"1.3\"/>\n  <text x=\"267\" y=\"156\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"10.5\" font-weight=\"normal\" fill=\"#333333\" text-anchor=\"start\">B\u1eaft \u0111\u1ea7u/K\u1ebft th\u00fac</text>\n  <rect x=\"362\" y=\"143\" width=\"28\" height=\"18\" rx=\"3\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"1.3\"/>\n  <text x=\"396\" y=\"156\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"10.5\" font-weight=\"normal\" fill=\"#333333\" text-anchor=\"start\">Thao t\u00e1c/M\u00e0n h\u00ecnh</text>\n  <polygon points=\"506,142 522,152 506,162 490,152\" fill=\"#EAEAEA\" stroke=\"#111111\" stroke-width=\"1.3\"/>\n  <text x=\"528\" y=\"156\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"10.5\" font-weight=\"normal\" fill=\"#333333\" text-anchor=\"start\">R\u1ebd nh\u00e1nh</text>\n  <text x=\"260\" y=\"194\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"middle\">B\u01b0\u1edbc 2: User Flow \u0110\u1eb7t l\u1ea1i \u0111\u01a1n c\u0169 (\u0110\u00fang 6 \u00f4, 1 h\u00ecnh thoi)</text>\n  <rect x=\"145.0\" y=\"214.0\" width=\"230\" height=\"44\" rx=\"22.0\" fill=\"#F2F2F2\" stroke=\"#111111\" stroke-width=\"2\"/>\n  <text x=\"260\" y=\"240\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"middle\">1. B\u1ea5m &#x27;\u0110\u1eb7t l\u1ea1i \u0111\u01a1n&#x27; (L\u1ecbch s\u1eed)</text>\n  <polygon points=\"260,295.0 365.0,336 260,377.0 155.0,336\" fill=\"#EAEAEA\" stroke=\"#111111\" stroke-width=\"2\"/>\n  <text x=\"260\" y=\"340.0\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"middle\">2. M\u00f3n c\u00f2n h\u00e0ng?</text>\n  <rect x=\"47.5\" y=\"428.0\" width=\"195\" height=\"56\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"1.8\"/>\n  <text x=\"145\" y=\"452\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">3. Lo\u1ea1i m\u00f3n h\u1ebft &amp; G\u1eafn th\u00f4ng</text>\n  <text x=\"145\" y=\"468\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">b\u00e1o</text>\n  <rect x=\"277.5\" y=\"428.0\" width=\"195\" height=\"56\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"1.8\"/>\n  <text x=\"375\" y=\"452\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">4. Gi\u1eef m\u00f3n &amp; C\u1eadp nh\u1eadt gi\u00e1</text>\n  <text x=\"375\" y=\"468\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">m\u1edbi</text>\n  <rect x=\"145.0\" y=\"551.0\" width=\"230\" height=\"50\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"1.8\"/>\n  <text x=\"260\" y=\"580\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"600\" fill=\"#111111\" text-anchor=\"middle\">5. M\u00e0n h\u00ecnh Xem l\u1ea1i gi\u1ecf</text>\n  <rect x=\"145.0\" y=\"653.0\" width=\"230\" height=\"46\" rx=\"23.0\" fill=\"#F2F2F2\" stroke=\"#111111\" stroke-width=\"2\"/>\n  <text x=\"260\" y=\"680\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"middle\">6. \u0110\u1eb7t \u0111\u01a1n (123.000\u0111)</text>\n  <polyline points=\"260,258 260,295\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.8\" marker-end=\"url(#arrowhead)\"/>\n  <polyline points=\"155,336 145,336 145,428\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.8\" marker-end=\"url(#arrowhead)\"/>\n  <rect x=\"128.0\" y=\"371\" width=\"34\" height=\"19\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#666666\" stroke-width=\"1\"/>\n  <text x=\"145\" y=\"385\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"middle\">H\u1ebft</text>\n  <polyline points=\"365,336 375,336 375,428\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.8\" marker-end=\"url(#arrowhead)\"/>\n  <rect x=\"358.0\" y=\"371\" width=\"34\" height=\"19\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#666666\" stroke-width=\"1\"/>\n  <text x=\"375\" y=\"385\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"middle\">C\u00f2n</text>\n  <polyline points=\"145,484 145,530 220,551\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.8\" marker-end=\"url(#arrowhead)\"/>\n  <polyline points=\"375,484 375,530 300,551\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.8\" marker-end=\"url(#arrowhead)\"/>\n  <polyline points=\"260,601 260,653\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.8\" marker-end=\"url(#arrowhead)\"/>\n  <text x=\"712.5\" y=\"152\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#222222\" text-anchor=\"middle\">B\u01b0\u1edbc 3: Wireframe M\u00e0n h\u00ecnh Xem l\u1ea1i gi\u1ecf</text>\n  <rect x=\"525\" y=\"162\" width=\"375\" height=\"642\" rx=\"22\" fill=\"#FFFFFF\" stroke=\"#111111\" stroke-width=\"2.5\"/>\n  <rect x=\"527\" y=\"164\" width=\"371\" height=\"26\" rx=\"20\" fill=\"#F2F2F2\" stroke=\"none\" stroke-width=\"0\"/>\n  <text x=\"545\" y=\"181\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#333333\" text-anchor=\"start\">09:41</text>\n  <text x=\"880\" y=\"181\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"10\" font-weight=\"bold\" fill=\"#333333\" text-anchor=\"end\">LTE  100%</text>\n  <rect x=\"527\" y=\"190\" width=\"371\" height=\"52\" rx=\"0\" fill=\"#FFFFFF\" stroke=\"none\" stroke-width=\"0\"/>\n  <line x1=\"525\" y1=\"242\" x2=\"900\" y2=\"242\" stroke=\"#CCCCCC\" stroke-width=\"1.2\"/>\n  <rect x=\"535\" y=\"192\" width=\"48\" height=\"48\" rx=\"8\" fill=\"#F5F5F5\" stroke=\"#666666\" stroke-width=\"1.2\"/>\n  <text x=\"559\" y=\"221\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"middle\">\u2190</text>\n  <text x=\"559\" y=\"202\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"8\" font-weight=\"normal\" fill=\"#666666\" text-anchor=\"middle\">48dp</text>\n  <text x=\"712.5\" y=\"221\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"middle\">Xem l\u1ea1i gi\u1ecf h\u00e0ng</text>\n  <rect x=\"543\" y=\"252\" width=\"339\" height=\"52\" rx=\"8\" fill=\"#EFEFEF\" stroke=\"#333333\" stroke-width=\"1.4\"/>\n  <text x=\"555\" y=\"274\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"start\">[!] Tr\u00e0 \u0111\u00e1 (5.000\u0111) \u0111\u00e3 t\u1ea1m h\u1ebft h\u00e0ng h\u00f4m nay</text>\n  <text x=\"555\" y=\"292\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"11\" font-weight=\"normal\" fill=\"#444444\" text-anchor=\"start\">    v\u00e0 \u0111\u00e3 \u0111\u01b0\u1ee3c t\u1ef1 \u0111\u1ed9ng g\u1ee1 kh\u1ecfi gi\u1ecf c\u1ee7a b\u1ea1n.</text>\n  <rect x=\"543\" y=\"316\" width=\"339\" height=\"78\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#BBBBBB\" stroke-width=\"1.2\"/>\n  <rect x=\"553\" y=\"329\" width=\"52\" height=\"52\" rx=\"6\" fill=\"#EBEBEB\" stroke=\"#555555\" stroke-width=\"1.5\"/>\n  <line x1=\"553\" y1=\"329\" x2=\"605\" y2=\"381\" stroke=\"#999999\" stroke-width=\"1\"/>\n  <line x1=\"605\" y1=\"329\" x2=\"553\" y2=\"381\" stroke=\"#999999\" stroke-width=\"1\"/>\n  <rect x=\"551.0\" y=\"344.0\" width=\"56\" height=\"22\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#555555\" stroke-width=\"1\"/>\n  <text x=\"579.0\" y=\"359.0\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#222222\" text-anchor=\"middle\">[IMG]</text>\n  <text x=\"615\" y=\"342\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"start\">C\u01a1m g\u00e0 x\u1ed1i m\u1ee1 (x2)</text>\n  <text x=\"615\" y=\"362\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"11.5\" font-weight=\"normal\" fill=\"#777777\" text-anchor=\"start\">45.000\u0111</text>\n  <line x1=\"614\" y1=\"358\" x2=\"663\" y2=\"358\" stroke=\"#555555\" stroke-width=\"1.5\"/>\n  <text x=\"670\" y=\"362\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"start\">\u2192 48.000\u0111/ph\u1ea7n</text>\n  <text x=\"615\" y=\"380\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"10.5\" font-weight=\"normal\" fill=\"#555555\" text-anchor=\"start\" font-style=\"italic\">Gi\u00e1 t\u0103ng +3.000\u0111/ph\u1ea7n so v\u1edbi \u0111\u01a1n c\u0169</text>\n  <text x=\"870\" y=\"352\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"end\">96.000\u0111</text>\n  <rect x=\"543\" y=\"404\" width=\"339\" height=\"58\" rx=\"8\" fill=\"#FFFFFF\" stroke=\"#BBBBBB\" stroke-width=\"1.2\"/>\n  <rect x=\"553\" y=\"411\" width=\"44\" height=\"44\" rx=\"6\" fill=\"#EBEBEB\" stroke=\"#555555\" stroke-width=\"1.5\"/>\n  <line x1=\"553\" y1=\"411\" x2=\"597\" y2=\"455\" stroke=\"#999999\" stroke-width=\"1\"/>\n  <line x1=\"597\" y1=\"411\" x2=\"553\" y2=\"455\" stroke=\"#999999\" stroke-width=\"1\"/>\n  <rect x=\"547.0\" y=\"422.0\" width=\"56\" height=\"22\" rx=\"4\" fill=\"#FFFFFF\" stroke=\"#555555\" stroke-width=\"1\"/>\n  <text x=\"575.0\" y=\"437.0\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#222222\" text-anchor=\"middle\">[IMG]</text>\n  <text x=\"615\" y=\"430\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"start\">N\u01b0\u1edbc cam t\u01b0\u01a1i (x1)</text>\n  <text x=\"615\" y=\"448\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"11\" font-weight=\"normal\" fill=\"#555555\" text-anchor=\"start\">20.000\u0111/ly (Gi\u00e1 kh\u00f4ng \u0111\u1ed5i)</text>\n  <text x=\"870\" y=\"438\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"end\">20.000\u0111</text>\n  <rect x=\"543\" y=\"474\" width=\"339\" height=\"152\" rx=\"8\" fill=\"#FAFAFA\" stroke=\"#333333\" stroke-width=\"1.3\"/>\n  <text x=\"557\" y=\"499\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#111111\" text-anchor=\"start\">Ti\u1ec1n m\u00f3n (3 ph\u1ea7n)</text>\n  <text x=\"868\" y=\"499\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#111111\" text-anchor=\"end\">116.000\u0111</text>\n  <text x=\"557\" y=\"525\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#111111\" text-anchor=\"start\">Ph\u00ed giao h\u00e0ng (14:00 - gi\u1edd th\u01b0\u1eddng)</text>\n  <text x=\"868\" y=\"525\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#111111\" text-anchor=\"end\">22.000\u0111</text>\n  <text x=\"557\" y=\"551\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"start\">Gi\u1ea3m ph\u00ed giao h\u00e0ng (\u0110\u01a1n \u2265 100k)</text>\n  <text x=\"868\" y=\"551\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"end\">-15.000\u0111</text>\n  <line x1=\"557\" y1=\"569\" x2=\"868\" y2=\"569\" stroke=\"#222222\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <text x=\"557\" y=\"598\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"start\">T\u1ed5ng thanh to\u00e1n</text>\n  <text x=\"868\" y=\"598\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"end\">123.000\u0111</text>\n  <rect x=\"543\" y=\"642\" width=\"339\" height=\"50\" rx=\"8\" fill=\"#222222\" stroke=\"#111111\" stroke-width=\"2\"/>\n  <text x=\"712.5\" y=\"672.0\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#FFFFFF\" text-anchor=\"middle\">\u0110\u1eb7t \u0111\u01a1n - 123.000\u0111</text>\n  <text x=\"878\" y=\"638\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"9\" font-weight=\"normal\" fill=\"#666666\" text-anchor=\"end\">\u226548\u00d748dp</text>\n  <rect x=\"952\" y=\"90\" width=\"292\" height=\"24\" rx=\"5\" fill=\"#222222\" stroke=\"#111111\" stroke-width=\"1\"/>\n  <text x=\"964\" y=\"107\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#FFFFFF\" text-anchor=\"start\">Khung Ghi ch\u00fa: Ph\u00e9p t\u00ednh (B\u01b0\u1edbc 1)</text>\n  <rect x=\"952\" y=\"118\" width=\"380\" height=\"710\" rx=\"12\" fill=\"#FFFFFF\" stroke=\"#BBBBBB\" stroke-width=\"1.5\"/>\n  <rect x=\"968\" y=\"144\" width=\"348\" height=\"189\" rx=\"8\" fill=\"#F8F8F8\" stroke=\"#CCCCCC\" stroke-width=\"1.2\"/>\n  <rect x=\"968\" y=\"144\" width=\"6\" height=\"189\" rx=\"3\" fill=\"#333333\" stroke=\"none\" stroke-width=\"0\"/>\n  <text x=\"986\" y=\"169\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"start\">1. Bi\u1ebfn \u0111\u1ed9ng m\u00f3n so v\u1edbi \u0111\u01a1n c\u0169</text>\n  <text x=\"986\" y=\"192\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">\u2022 C\u01a1m g\u00e0 (x2): 45.000\u0111 -&gt; 48.000\u0111/ph\u1ea7n =</text>\n  <text x=\"986\" y=\"211\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">   2 \u00d7 48.000\u0111 = 96.000\u0111.</text>\n  <text x=\"986\" y=\"230\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">\u2022 N\u01b0\u1edbc cam (x1): Gi\u1eef nguy\u00ean 20.000\u0111.</text>\n  <text x=\"986\" y=\"249\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">\u2022 Tr\u00e0 \u0111\u00e1 (x1 - 5.000\u0111): T\u1ea1m h\u1ebft h\u00e0ng -&gt;</text>\n  <text x=\"986\" y=\"268\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">   T\u1ef1 \u0111\u1ed9ng lo\u1ea1i kh\u1ecfi gi\u1ecf (0\u0111).</text>\n  <text x=\"986\" y=\"287\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">\u2022 T\u1ed5ng ti\u1ec1n m\u00f3n th\u1ef1c t\u1ebf: 96.000\u0111 +</text>\n  <text x=\"986\" y=\"306\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">   20.000\u0111 = 116.000\u0111.</text>\n  <rect x=\"968\" y=\"347\" width=\"348\" height=\"189\" rx=\"8\" fill=\"#F8F8F8\" stroke=\"#CCCCCC\" stroke-width=\"1.2\"/>\n  <rect x=\"968\" y=\"347\" width=\"6\" height=\"189\" rx=\"3\" fill=\"#333333\" stroke=\"none\" stroke-width=\"0\"/>\n  <text x=\"986\" y=\"372\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"start\">2. Ph\u00ed giao h\u00e0ng &amp; \u0110i\u1ec1u ki\u1ec7n \u01b0u \u0111\u00e3i</text>\n  <text x=\"986\" y=\"395\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">\u2022 \u0110\u1eb7t l\u00fac 14:00 (gi\u1edd th\u01b0\u1eddng, ngo\u00e0i khung</text>\n  <text x=\"986\" y=\"414\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">   11-13h v\u00e0 18-20h) -&gt; Ph\u1ee5 ph\u00ed cao \u0111i\u1ec3m:</text>\n  <text x=\"986\" y=\"433\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">   0\u0111.</text>\n  <text x=\"986\" y=\"452\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">\u2022 Ph\u00ed giao h\u00e0ng ti\u00eau chu\u1ea9n: 22.000\u0111.</text>\n  <text x=\"986\" y=\"471\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">\u2022 X\u00e9t \u01b0u \u0111\u00e3i: Ti\u1ec1n m\u00f3n 116.000\u0111 \u2265</text>\n  <text x=\"986\" y=\"490\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">   100.000\u0111 -&gt; \u0110\u1ee7 \u0111i\u1ec1u ki\u1ec7n gi\u1ea3m 15.000\u0111</text>\n  <text x=\"986\" y=\"509\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">   ph\u00ed giao h\u00e0ng.</text>\n  <rect x=\"968\" y=\"550\" width=\"348\" height=\"151\" rx=\"8\" fill=\"#F8F8F8\" stroke=\"#CCCCCC\" stroke-width=\"1.2\"/>\n  <rect x=\"968\" y=\"550\" width=\"6\" height=\"151\" rx=\"3\" fill=\"#333333\" stroke=\"none\" stroke-width=\"0\"/>\n  <text x=\"986\" y=\"575\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#111111\" text-anchor=\"start\">3. T\u1ed5ng thanh to\u00e1n cu\u1ed1i c\u00f9ng</text>\n  <text x=\"986\" y=\"598\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">\u2022 C\u00f4ng th\u1ee9c: 116.000\u0111 + 22.000\u0111 -</text>\n  <text x=\"986\" y=\"617\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">   15.000\u0111 = 123.000\u0111.</text>\n  <text x=\"986\" y=\"636\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">\u2022 Nh\u00e3n n\u00fat \u0111\u1eb7t \u0111\u01a1n \u0111\u00e1y m\u00e0n h\u00ecnh: &#x27;\u0110\u1eb7t</text>\n  <text x=\"986\" y=\"655\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">   \u0111\u01a1n - 123.000\u0111&#x27; (18/20 k\u00fd t\u1ef1, k\u00edch</text>\n  <text x=\"986\" y=\"674\" font-family=\"Segoe UI, Inter, Arial, sans-serif\" font-size=\"12\" font-weight=\"normal\" fill=\"#222222\" text-anchor=\"start\">   th\u01b0\u1edbc \u2265 48\u00d748 dp).</text>\n</svg>\n";
+    const RAW_MD = "# [T\u00ean L\u1edbp]_IT103_Session01_Ex07 \u2014 Thi\u1ebft k\u1ebf t\u00ednh n\u0103ng \u0110\u1eb7t l\u1ea1i \u0111\u01a1n c\u0169\n\n- **M\u00e3 b\u00e0i:** `6aebd4746f2da94ee27f3d7e` | **\u0110\u1ed9 kh\u00f3:** `MEDIUM`\n- **T\u00ean b\u1ea3ng FigJam:** `[T\u00ean L\u1edbp]_IT103_Session01_Ex07`\n- **B\u1ed1 c\u1ee5c:** 2 khung `B\u00e0i l\u00e0m` (User Flow + Wireframe) v\u00e0 `Ghi ch\u00fa` (Ph\u00e9p t\u00ednh)\n\n---\n\n## Khung `Ghi ch\u00fa` \u2014 B\u01b0\u1edbc 1: T\u00ednh ti\u1ec1n chi ti\u1ebft\n\n1. **X\u1eed l\u00fd tr\u1ea1ng th\u00e1i & gi\u00e1 t\u1eebng m\u00f3n h\u00f4m nay:**\n   - **Tr\u00e0 \u0111\u00e1 (1 ly, gi\u00e1 c\u0169 5.000\u0111):** Qu\u00e1n t\u1ea1m h\u1ebft h\u00e0ng \u2192 t\u1ef1 \u0111\u1ed9ng g\u1ee1 kh\u1ecfi gi\u1ecf (`0\u0111`) k\u00e8m th\u00f4ng b\u00e1o \u0111\u1ea7u m\u00e0n h\u00ecnh.\n   - **C\u01a1m g\u00e0 (2 ph\u1ea7n):** T\u0103ng t\u1eeb `45.000\u0111` l\u00ean `48.000\u0111/ph\u1ea7n` \u2192 `2 \u00d7 48.000\u0111 = 96.000\u0111`.\n   - **N\u01b0\u1edbc cam (1 ly):** Gi\u00e1 kh\u00f4ng \u0111\u1ed5i \u2192 `1 \u00d7 20.000\u0111 = 20.000\u0111`.\n   - **T\u1ed5ng ti\u1ec1n m\u00f3n th\u1ef1c t\u1ebf:** `96.000\u0111 + 20.000\u0111 = 116.000\u0111`.\n2. **Ph\u00ed giao h\u00e0ng & \u0110i\u1ec1u ki\u1ec7n \u01b0u \u0111\u00e3i:**\n   - \u0110\u1eb7t l\u00fac `14:00` (ngo\u00e0i gi\u1edd cao \u0111i\u1ec3m) \u2192 Ph\u1ee5 ph\u00ed cao \u0111i\u1ec3m = `0\u0111`; Ph\u00ed giao h\u00e0ng ti\u00eau chu\u1ea9n = `22.000\u0111`.\n   - Ti\u1ec1n m\u00f3n `116.000\u0111 \u2265 100.000\u0111` \u2192 **\u0110\u1ee7 \u0111i\u1ec1u ki\u1ec7n \u0111\u01b0\u1ee3c gi\u1ea3m `15.000\u0111` ph\u00ed giao h\u00e0ng**.\n3. **T\u1ed5ng thanh to\u00e1n cu\u1ed1i c\u00f9ng:**\n   `116.000\u0111 (Ti\u1ec1n m\u00f3n) + 22.000\u0111 (Ph\u00ed giao h\u00e0ng) - 15.000\u0111 (Gi\u1ea3m ph\u00ed giao h\u00e0ng) = 123.000\u0111`.\n\n---\n\n## Khung `B\u00e0i l\u00e0m`\n\n### B\u01b0\u1edbc 2: User Flow ng\u1eafn (\u0110\u00fang 6 \u00f4, 1 h\u00ecnh thoi)\n\n```mermaid\nflowchart TD\n    N1([\"1. B\u1ea5m '\u0110\u1eb7t l\u1ea1i \u0111\u01a1n' (L\u1ecbch s\u1eed \u0111\u01a1n)\"]) --> N2{\"2. M\u00f3n c\u00f2n h\u00e0ng?\"}\n    N2 -- \"H\u1ebft\" --> N3[\"3. Lo\u1ea1i m\u00f3n h\u1ebft kh\u1ecfi gi\u1ecf & Hi\u1ec7n th\u00f4ng b\u00e1o\"]\n    N2 -- \"C\u00f2n\" --> N4[\"4. Gi\u1eef m\u00f3n & C\u1eadp nh\u1eadt gi\u00e1 m\u1edbi\"]\n    N3 --> N5[\"5. M\u00e0n h\u00ecnh Xem l\u1ea1i gi\u1ecf\"]\n    N4 --> N5\n    N5 --> N6([\"6. X\u00e1c nh\u1eadn \u0110\u1eb7t \u0111\u01a1n (123.000\u0111)\"])\n```\n\n### B\u01b0\u1edbc 3: \u0110\u1eb7c t\u1ea3 Wireframe m\u00e0n h\u00ecnh `Xem l\u1ea1i gi\u1ecf` (\u0110en - Tr\u1eafng - X\u00e1m)\n\n- **Th\u00f4ng b\u00e1o \u0111\u1ea7u gi\u1ecf (Heuristic #1 & #10):** `[!] Tr\u00e0 \u0111\u00e1 (5.000\u0111) \u0111\u00e3 t\u1ea1m h\u1ebft h\u00e0ng h\u00f4m nay v\u00e0 \u0111\u01b0\u1ee3c g\u1ee1 kh\u1ecfi gi\u1ecf c\u1ee7a b\u1ea1n.`\n- **Danh s\u00e1ch m\u00f3n:**\n  - `[IMG]` **C\u01a1m g\u00e0 x\u1ed1i m\u1ee1 (x2):** Gi\u00e1 c\u0169 g\u1ea1ch ngang ~~`45.000\u0111`~~ \u2192 Gi\u00e1 m\u1edbi **`48.000\u0111/ph\u1ea7n`** *(Ghi ch\u00fa: Gi\u00e1 t\u0103ng +3.000\u0111/ph\u1ea7n)* \u2014 Th\u00e0nh ti\u1ec1n: `96.000\u0111`\n  - `[IMG]` **N\u01b0\u1edbc cam t\u01b0\u01a1i (x1):** `20.000\u0111/ly` *(Gi\u00e1 kh\u00f4ng \u0111\u1ed5i)* \u2014 Th\u00e0nh ti\u1ec1n: `20.000\u0111`\n- **Chi ti\u1ebft thanh to\u00e1n:**\n  - Ti\u1ec1n m\u00f3n: `116.000\u0111`\n  - Ph\u00ed giao h\u00e0ng: `22.000\u0111`\n  - Gi\u1ea3m ph\u00ed giao h\u00e0ng (\u0110\u01a1n t\u1eeb 100.000\u0111): `-15.000\u0111`\n  - **T\u1ed5ng thanh to\u00e1n:** **`123.000\u0111`**\n- **N\u00fat \u0111\u00e1y m\u00e0n h\u00ecnh (`\u2265 48 \u00d7 48 dp`):** `\u0110\u1eb7t \u0111\u01a1n - 123.000\u0111` (`18` k\u00fd t\u1ef1).\n";
+
+    function getClassName() {
+      return (localStorage.getItem('it103_class_name') || '').trim();
+    }
+
+    function applyClassName(cls) {
+      const token = cls ? cls : '[Tên Lớp]';
+      const updatedSvg = RAW_SVG.replaceAll('[Tên Lớp]', token);
+      document.getElementById('svgContainer').innerHTML = updatedSvg;
+      document.getElementById('boardTitle').textContent = '[Tên Lớp]_IT103_Session01_Ex07'.replace('[Tên Lớp]', token);
+      document.title = '[Tên Lớp]_IT103_Session01_Ex07'.replace('[Tên Lớp]', token) + ' — Thiết kế tính năng Đặt lại đơn cũ';
+    }
+
+    const inputEl = document.getElementById('classInput');
+    inputEl.value = getClassName();
+    applyClassName(inputEl.value.trim());
+    inputEl.addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      localStorage.setItem('it103_class_name', val);
+      applyClassName(val);
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2600);
+    }
+
+    async function copyFigJamSVG() {
+      const token = getClassName() || '[Tên Lớp]';
+      const txt = RAW_SVG.replaceAll('[Tên Lớp]', token);
+      await navigator.clipboard.writeText(txt);
+      showToast('Đã copy mã SVG! Mở FigJam và nhấn Ctrl+V để dán bảng.');
+    }
+
+    async function copyMarkdown() {
+      const token = getClassName() || '[Tên Lớp]';
+      const txt = RAW_MD.replaceAll('[Tên Lớp]', token);
+      await navigator.clipboard.writeText(txt);
+      showToast('Đã copy nội dung bài làm cho Google Docs / Notion!');
+    }
+  </script>
+</body>
+</html>
